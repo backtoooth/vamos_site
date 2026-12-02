@@ -5,6 +5,13 @@ import {Stage,Window,Text,Segmented,Button,type Act} from '../kit';
 import '../kit/stageshow.css';
 import './style.css';
 import PadeliaHome from './PadeliaHome';
+import KynHome from './KynHome';
+import SportHome from './SportHome';
+import StravoHome from './StravoHome';
+import OliveHome from './OliveHome';
+import WadizHome from './WadizHome';
+const variant=(window as any).__VAMOS_VARIANT__||new URLSearchParams(location.search).get('variant')||'v01';
+const Home=variant==='v02'?KynHome:variant==='v03'?SportHome:variant==='v04'?StravoHome:variant==='v05'?OliveHome:variant==='v06'?WadizHome:PadeliaHome;
 import SitePage,{pageLabels} from './SitePage';
 
 const samples=['샘플 01','샘플 02','샘플 03','샘플 04'];
@@ -30,10 +37,10 @@ const go=(id:string)=>{setMobileMenu(false);document.getElementById(id)?.scrollI
 const head=(id:string,n:string,title:string,desc:string,action?:React.ReactNode)=><div className="section-head"><div><div className="eyebrow">{n}</div><h2>{title}</h2>{desc&&<p>{desc}</p>}</div>{action}</div>;
 const btn=(label:string,fn:()=>void,solid=false)=><button className={'action '+(solid?'solid':'')} onClick={fn}>{label}<ArrowUpRight size={18}/></button>;
 return <>
-<div className="review-bar"><span>VAMOS <i/> HOME PROTOTYPE <b>01</b></span><div><button className={view==='wide'?'selected':''} onClick={()=>setView('wide')}>PC</button><button className={view==='phone'?'selected':''} onClick={()=>setView('phone')}>모바일</button><button aria-pressed={annotate} onClick={()=>setAnnotate(!annotate)}>{annotate?'구역 번호 끄기':'구역 번호 보기'}</button></div></div>
+<div className="review-bar"><span>VAMOS <i/> HOME PROTOTYPE <b>{variant.toUpperCase()}</b></span><div><button className={view==='wide'?'selected':''} onClick={()=>setView('wide')}>PC</button><button className={view==='phone'?'selected':''} onClick={()=>setView('phone')}>모바일</button><button aria-pressed={annotate} onClick={()=>setAnnotate(!annotate)}>{annotate?'구역 번호 끄기':'구역 번호 보기'}</button></div></div>
 <div className={'site wrap '+(view==='phone'?'phone-preview ':'')+(annotate?'annotated':'')}>
 <a className="skip" href="#main">본문으로 이동</a>
-{page==='home'?<PadeliaHome open={open} request={request} navigate={navigate} mobileMenu={mobileMenu} setMobileMenu={setMobileMenu} tab={tab} setTab={setTab} go={go}/>:<SitePage open={open} request={request} navigate={navigate} mobileMenu={mobileMenu} setMobileMenu={setMobileMenu} tab={tab} setTab={setTab} page={page as keyof typeof pageLabels}/>} 
+{page==='home'?<Home open={open} request={request} navigate={navigate} mobileMenu={mobileMenu} setMobileMenu={setMobileMenu} tab={tab} setTab={setTab} go={go}/>:<SitePage open={open} request={request} navigate={navigate} mobileMenu={mobileMenu} setMobileMenu={setMobileMenu} tab={tab} setTab={setTab} page={page as keyof typeof pageLabels}/>} 
 <div className={'floating-actions '+(sticky?'shown':'')}><button onClick={()=>open('contact','실제 담당자와 상담하기')}><MessageCircle size={18}/><span>담당자 상담</span></button><button className="mobile-primary" onClick={()=>request()}>시안 요청하기 <ArrowUpRight size={18}/></button><button className="top-button" aria-label="맨 위로" onClick={()=>go('top')}><ArrowUp size={18}/></button></div>
 </div>
 <dialog ref={dialogRef} className="preview-dialog" onCancel={()=>setModal(null)} onClick={e=>{if(e.target===e.currentTarget)setModal(null)}}><div className="dialog-top"><div><span className="eyebrow">PROTOTYPE PREVIEW</span><h2>{modal?.title}</h2></div><button className="close" autoFocus aria-label="미리보기 닫기" onClick={()=>setModal(null)}><X/></button></div><div className="dialog-content">

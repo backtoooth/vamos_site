@@ -1,0 +1,47 @@
+{
+  "out": [
+    {
+      "width": 1440,
+      "overflow": false,
+      "zones": [
+        "H03",
+        "H07",
+        "H08",
+        "H05",
+        "H09"
+      ]
+    },
+    {
+      "accordion": "true"
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "zones": [
+        "H03",
+        "H07",
+        "H08",
+        "H05",
+        "H09"
+      ]
+    },
+    {
+      "accordion": "true"
+    },
+    {
+      "width": 320,
+      "overflow": false,
+      "zones": [
+        "H03",
+        "H07",
+        "H08",
+        "H05",
+        "H09"
+      ]
+    },
+    {
+      "accordion": "true"
+    }
+  ],
+  "errors": []
+}
