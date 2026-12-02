@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.logo-deps/
+.taste-skill/
+reference/
+shots/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
