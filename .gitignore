@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+/preview/VAMOS_홈_디자인_v*.html
+/docs/validation/v*/
