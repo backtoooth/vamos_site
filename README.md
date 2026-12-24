@@ -9,6 +9,7 @@
 | 배너 이미지나 문구를 바꾸고 싶어요 | [원본지도](docs/홈페이지-코드-구조.md)에서 몰과 화면을 찾습니다. 홈 배너는 현재 코드 수정이 필요한 항목입니다. |
 | 상품명·판매가·게시글을 수정하고 싶어요 | [카페24 연동 관리표](https://docs.google.com/spreadsheets/d/1jPbR-3Ofw0Ah5ahjfozoERWHyisrQgaOLoCYPgDXnUg/edit)에서 관리자 메뉴를 찾습니다. |
 | 화면이나 버튼이 제대로 작동하지 않아요 | 이 저장소에 접근할 수 있는 AI에게 “일본몰 장바구니가 한국어로 떠”처럼 알려주세요. AI가 [GitHub Issues](https://github.com/backtoooth/vamos_site/issues)에서 중복을 확인하고 이슈 링크를 돌려줍니다. |
+| 공통 컴포넌트와 화면 디자인 기준을 확인하고 싶어요 | [디자인 시스템](docs/디자인-시스템.md)을 확인합니다. |
 | 예전에 왜 그렇게 결정했는지 알고 싶어요 | [운영 결정로그](docs/결정로그.md)를 확인합니다. |
 | AI로 작업을 이어가고 싶어요 | [AGENTS.md](AGENTS.md)와 작업 인계 기록 (작업 PC의 `HANDOFF.md`)을 읽습니다. |
 
